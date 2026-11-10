@@ -24,7 +24,7 @@ const features = [
   },
   {
     title: "No stars. Just vibes.",
-    body: "React with Hit, Mid or Worth the line, then talk it out in the comments.",
+    body: "React with Hit or Worth the line, then talk it out in the comments.",
   },
 ];
 
