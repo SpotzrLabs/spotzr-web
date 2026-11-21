@@ -40,7 +40,7 @@ export default function Home() {
         <p className="badge">Coming soon</p>
         <h1>Know a spot? Drop it.</h1>
         <p className="lede">
-          Spotzr is where you save and share your food and drink spots. The places you&apos;d send
+          Spotzr is where you save and share your food and drink spots! The places you&apos;d send
           a friend to, without the star ratings.
         </p>
       </header>
