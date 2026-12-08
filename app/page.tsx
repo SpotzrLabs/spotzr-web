@@ -35,6 +35,13 @@ const steps = [
   { title: "Pick who sees it", body: "Public, one of your circles, or just you." },
 ];
 
+const moves = [
+  { title: "Save it", body: "Bookmark the spots you want to try. They wait for you in Saved." },
+  { title: "Claim it", body: "Already your spot too? Claim it in one tap and add your own take." },
+  { title: "React", body: "No stars. It's a Hit or it's Worth the line." },
+  { title: "Talk it out", body: "Comments, replies and likes. Ask what to order." },
+];
+
 export default function Home() {
   return (
     <main className="page">
@@ -163,8 +170,16 @@ export default function Home() {
           />
           <div className="row-copy">
             <p className="num">02</p>
-            <h3>No stars. Just vibes.</h3>
-            <p>React with Hit or Worth the line, then talk it out in the comments.</p>
+            <h3>See it. Save it. Claim it.</h3>
+            <p>Your feed is your friends&apos; and circles&apos; latest drops. Here&apos;s what you do with them.</p>
+            <ul className="moves">
+              {moves.map((m) => (
+                <li key={m.title}>
+                  <h4>{m.title}</h4>
+                  <p>{m.body}</p>
+                </li>
+              ))}
+            </ul>
             <p className="chips">
               <span className="chip chip-light">Hit</span>
               <span className="chip chip-green">Worth the line</span>

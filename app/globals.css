@@ -550,6 +550,39 @@ h2 {
   margin-bottom: 24px;
 }
 
+.moves {
+  list-style: none;
+  display: grid;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+@media (min-width: 640px) {
+  .moves {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.moves li {
+  padding-left: 14px;
+  border-left: 2px solid var(--brand);
+}
+
+.moves li:nth-child(even) {
+  border-left-color: var(--circle);
+}
+
+.moves h4 {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 1.125rem;
+}
+
+.moves p {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
 /* Circle map */
 .map-wrap {
   padding-top: 40px;
