@@ -185,7 +185,7 @@ export default function Home() {
           <span className="dot-pin public" style={{ left: "80%", top: "44%" }} />
           <span className="dot-pin public" style={{ left: "54%", top: "34%" }} />
           <div className="map-copy">
-            <h2 id="circle-title">Bring your circle. Gatekeeping, but make it social.</h2>
+            <h2 id="circle-title">Bring your circle. Some spots are just for the group chat.</h2>
             <ul className="legend">
               <li><span className="swatch you" />Yours</li>
               <li><span className="swatch crew" />Your circle</li>
