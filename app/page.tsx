@@ -77,8 +77,8 @@ export default function Home() {
           <Photo src={heroEspresso} alt="" sizes="(min-width: 1040px) 290px, 45vw" className="float c3" />
           <Pin className="drop p1" />
           <Pin className="drop p2" circleOnly />
-          <p className="pill pill-light pop k1">Hit · 24</p>
-          <p className="pill pill-green pop k2">Worth the line</p>
+          <p className="pill pill-light pop k1">🔥 Fire · 24</p>
+          <p className="pill pill-green pop k2">Claimed · 6</p>
         </div>
       </section>
 
@@ -164,10 +164,11 @@ export default function Home() {
           <div className="row-copy">
             <p className="num">02</p>
             <h3>No stars. Just vibes.</h3>
-            <p>React with Hit or Worth the line, then talk it out in the comments.</p>
+            <p>Save it for later. Fire it if it slaps. Claim it if it&apos;s yours. Then talk it out in the comments.</p>
             <p className="chips">
-              <span className="chip chip-light">Hit</span>
-              <span className="chip chip-green">Worth the line</span>
+              <span className="chip chip-light">Save</span>
+              <span className="chip chip-light">🔥 Fire</span>
+              <span className="chip chip-green">Claim</span>
             </p>
           </div>
         </div>
