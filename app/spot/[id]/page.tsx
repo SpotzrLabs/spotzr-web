@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getSpot } from "./preview";
+import { getPublicSpot } from "./preview";
 
 // One uncached lookup per visit (a spot that goes private must stop showing), so render on request.
 export const instant = false;
@@ -8,7 +8,7 @@ const PRIVATE: Metadata = { title: "This spot is private · Spotzr", robots: { i
 
 export async function generateMetadata({ params }: PageProps<"/spot/[id]">): Promise<Metadata> {
   const { id } = await params;
-  const spot = await getSpot(id);
+  const spot = await getPublicSpot(id);
   if (!spot) return PRIVATE;
   const title = `${spot.name} on Spotzr`;
   const description = spot.why ?? "A spot on Spotzr";
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: PageProps<"/spot/[id]">): Pro
 
 export default async function SpotPage({ params }: PageProps<"/spot/[id]">) {
   const { id } = await params;
-  const spot = await getSpot(id);
+  const spot = await getPublicSpot(id);
 
   // Circle, Just Me and missing spots all land here, with nothing from the spot itself.
   if (!spot) {

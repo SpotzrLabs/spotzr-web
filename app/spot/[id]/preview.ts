@@ -4,7 +4,7 @@ export type SpotPreview = { name: string; why: string | null; must_order: string
 
 // Public spots only: the database returns nothing for Circle, Just Me or missing spots, so all three look the same here.
 // cache() shares one lookup between generateMetadata and the page.
-export const getSpot = cache(async (id: string): Promise<SpotPreview | null> => {
+export const getPublicSpot = cache(async (id: string): Promise<SpotPreview | null> => {
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_ANON_KEY;
   if (!url || !key) return null;

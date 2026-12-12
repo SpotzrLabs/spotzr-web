@@ -1,15 +1,17 @@
-import { getSpot } from "../preview";
+import { getPublicSpot } from "../preview";
 
 // The spot's first photo, for the page and its link preview. The bucket is private: this re-checks the spot is
 // public, then fetches the file as anon (storage lets anon read only photos of public spots).
 export async function GET(_req: Request, ctx: RouteContext<"/spot/[id]/photo">) {
   const { id } = await ctx.params;
-  const spot = await getSpot(id);
+  const spot = await getPublicSpot(id);
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_ANON_KEY;
-  if (!spot?.photo || !url || !key) return new Response(null, { status: 404 });
+  // Only plain <owner>/<spot>/<file> paths: an owner-written path with "..", "?" or "#" never reaches storage.
+  const path = spot?.photo?.match(/^[\w-]+\/[\w-]+\/[\w-]+(\.[\w-]+)*$/)?.[0];
+  if (!path || !url || !key) return new Response(null, { status: 404 });
 
-  const file = await fetch(`${url}/storage/v1/object/authenticated/spot-photos/${encodeURI(spot.photo)}`, {
+  const file = await fetch(`${url}/storage/v1/object/authenticated/spot-photos/${path}`, {
     headers: { apikey: key, Authorization: `Bearer ${key}` },
     cache: "no-store",
   });
