@@ -1,6 +1,6 @@
 # spotzr-web
 
-The spotzr.com site. For now it's one "coming soon" landing page (Next.js App Router, TypeScript, plain CSS in `app/globals.css`).
+The spotzr.com site: the "coming soon" landing page and the circle invite page at `/join/<code>` (Next.js App Router, TypeScript, plain CSS in `app/globals.css`).
 
 ```bash
 npm install
@@ -8,6 +8,19 @@ npm run dev     # http://localhost:3000
 npm run build
 npm run lint
 ```
+
+## Environment variables
+
+Set in Vercel (Project → Settings → Environment Variables), then redeploy. Locally, pass them on the command line.
+
+| Name | What | Without it |
+|---|---|---|
+| `SUPABASE_URL` | Supabase project URL (staging for now) | every invite page says "This invite doesn't work anymore" |
+| `SUPABASE_ANON_KEY` | Supabase anon key (server-side only here) | same |
+| `APPLE_TEAM_ID` | Apple Developer team ID, for `/.well-known/apple-app-site-association` | 404: iOS opens invite links in the browser, not the app |
+| `ANDROID_CERT_SHA256` | SHA-256 fingerprint of the app's signing cert (EAS credentials), for `/.well-known/assetlinks.json` | 404: Android opens invite links in the browser |
+
+The two `.well-known` files are built at deploy time, so changing those values needs a redeploy.
 
 ## Photos
 
