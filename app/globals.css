@@ -731,3 +731,32 @@ h2 {
     }
   }
 }
+
+/* Circle invite page (/join/[code]) */
+.join {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.join h1 {
+  overflow-wrap: anywhere;
+}
+
+.join-pic {
+  width: 96px;
+  height: 96px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-size: 48px;
+}
+
+.join-note {
+  color: var(--subtle);
+  font-size: 0.9375rem;
+}
