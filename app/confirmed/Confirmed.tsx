@@ -16,7 +16,9 @@ const noSubscribe = () => () => {};
 
 export function Confirmed() {
   const url = useSyncExternalStore(noSubscribe, readLanding, () => undefined);
-  const failed = !!url && new URLSearchParams(url.hash.slice(1)).has("error_description");
+  const hash = new URLSearchParams(url?.hash.slice(1));
+  const failed = hash.has("error_description");
+  const reset = hash.get("type") === "recovery";
   const link = url ? appLink(url.search, url.hash) : "spotzr://sign-in";
 
   useEffect(() => {
@@ -30,7 +32,23 @@ export function Confirmed() {
     return (
       <>
         <h1>That link didn&apos;t work</h1>
-        <p className="lede">It may have expired. Sign in on the app and we&apos;ll send a fresh one.</p>
+        <p className="lede">It may have expired. Try again from sign-in on the app.</p>
+      </>
+    );
+
+  // A reset can't hop devices: the new password is set in the app, from this link's tokens.
+  if (reset)
+    return (
+      <>
+        <p className="badge">Reset password</p>
+        <h1>
+          Pick a new <span className="accent">password</span>
+        </h1>
+        <p className="lede">Spotzr opens so you can set it.</p>
+        <a href={link} className="btn btn-brand btn-lg">
+          Open Spotzr
+        </a>
+        <p className="join-note">On a computer? Open the reset email on your phone.</p>
       </>
     );
 
