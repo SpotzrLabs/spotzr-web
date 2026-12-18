@@ -1,6 +1,8 @@
 # spotzr-web
 
-The spotzr.com site: the "coming soon" landing page and the circle invite page at `/join/<code>` (Next.js App Router, TypeScript, plain CSS in `app/globals.css`).
+The spotzr.com site: the "coming soon" landing page, the public spot page at `/spot/<id>` and the circle invite page at `/join/<code>` (Next.js App Router, TypeScript, plain CSS in `app/globals.css`).
+
+All three pages have a join-the-beta form (`app/WaitlistForm.tsx`, server action `app/waitlist.ts`). Sign-ups land in the `waitlist` table, which only the team reads, in the Supabase dashboard.
 
 ```bash
 npm install
@@ -15,7 +17,7 @@ Set in Vercel (Project → Settings → Environment Variables), then redeploy. L
 
 | Name | What | Without it |
 |---|---|---|
-| `SUPABASE_URL` | Supabase project URL (staging for now) | every invite page says "This invite doesn't work anymore" |
+| `SUPABASE_URL` | Supabase project URL (staging for now) | every invite page says "This invite doesn't work anymore", spot pages say private, and the waitlist form says "Couldn't save that" |
 | `SUPABASE_ANON_KEY` | Supabase anon key (server-side only here) | same |
 | `APPLE_TEAM_ID` | Apple Developer team ID, for `/.well-known/apple-app-site-association` | 404: iOS opens invite links in the browser, not the app |
 | `ANDROID_CERT_SHA256` | SHA-256 fingerprint of the app's signing cert (EAS credentials), for `/.well-known/assetlinks.json` | 404: Android opens invite links in the browser |

@@ -772,3 +772,57 @@ h2 {
 .spot-order {
   color: var(--muted);
 }
+
+/* Join-the-beta waitlist (spot, invite and landing pages) */
+.waitlist {
+  width: min(100%, 360px);
+  margin: 16px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: center;
+}
+
+.waitlist input {
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1px solid #334155;
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+.waitlist input:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 1px;
+}
+
+.waitlist button:disabled {
+  opacity: 0.6;
+}
+
+.waitlist p {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--subtle);
+}
+
+.waitlist .waitlist-error {
+  color: #fca5a5;
+}
+
+p.waitlist-done {
+  margin-top: 16px;
+  font-weight: 600;
+  color: var(--circle-ink);
+}
+
+/* Honeypot: off-screen rather than display:none, which some bots skip */
+.waitlist-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}

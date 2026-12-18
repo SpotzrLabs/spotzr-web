@@ -1,4 +1,5 @@
 import Image, { type StaticImageData } from "next/image";
+import { WaitlistForm } from "./WaitlistForm";
 import heroStall from "@/public/photos/hero-stall.jpg";
 import heroBar from "@/public/photos/hero-bar.jpg";
 import heroEspresso from "@/public/photos/hero-espresso.jpg";
@@ -201,6 +202,7 @@ export default function Home() {
           We&apos;re <span className="green">cooking.</span>
         </h2>
         <p>Spotzr lands on your phone soon. Start keeping a list of your spots.</p>
+        <WaitlistForm source="landing" />
       </section>
 
       <footer className="footer">© Spotzr · spotzr.com · Photos from Unsplash</footer>
