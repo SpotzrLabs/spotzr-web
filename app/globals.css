@@ -773,6 +773,25 @@ h2 {
   color: var(--muted);
 }
 
+.spot-dropper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+}
+
+.spot-dropper-pic {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--brand-ink);
+  background: var(--brand);
+}
+
 /* Join-the-beta waitlist (spot, invite and landing pages) */
 .waitlist {
   width: min(100%, 360px);
