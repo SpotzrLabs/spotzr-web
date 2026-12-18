@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { WaitlistForm } from "../../WaitlistForm";
-import { preset as presetPic } from "../../presets";
+import { presetPic } from "../../presets";
 
 // One uncached lookup per visit (a deleted circle must stop showing), so render on request.
 export const instant = false;

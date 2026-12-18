@@ -15,6 +15,6 @@ const PRESETS: Record<string, { emoji: string; color: string }> = {
 };
 
 // A 'preset:<key>' pic as the database stores it; anything else (null, unknown key) is undefined.
-export function preset(pic: string | null | undefined) {
-  return pic?.startsWith("preset:") ? PRESETS[pic.slice(7)] : undefined;
+export function presetPic(pic: string | null | undefined) {
+  return pic?.startsWith("preset:") ? PRESETS[pic.slice("preset:".length)] : undefined;
 }

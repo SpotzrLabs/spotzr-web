@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getPublicSpot } from "./preview";
 import { WaitlistForm } from "../../WaitlistForm";
-import { preset } from "../../presets";
+import { presetPic } from "../../presets";
 
 // One uncached lookup per visit (a spot that goes private must stop showing), so render on request.
 export const instant = false;
@@ -61,7 +61,7 @@ export default async function SpotPage({ params }: PageProps<"/spot/[id]">) {
 
 // Who dropped it: their display name and a preset pic, else their initial. Never a username or uploaded pic.
 function Dropper({ name, avatar }: { name: string | null; avatar: string | null }) {
-  const pic = preset(avatar);
+  const pic = presetPic(avatar);
   return (
     <p className="spot-dropper">
       <span className="spot-dropper-pic" style={{ background: pic?.color }} aria-hidden="true">
