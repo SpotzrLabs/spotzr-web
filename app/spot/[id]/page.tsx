@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getPublicSpot } from "./preview";
 import { WaitlistForm } from "../../WaitlistForm";
+import { presetPic } from "../../presets";
 
 // One uncached lookup per visit (a spot that goes private must stop showing), so render on request.
 export const instant = false;
@@ -43,6 +44,7 @@ export default async function SpotPage({ params }: PageProps<"/spot/[id]">) {
         <img src={`/spot/${id}/photo`} alt={spot.name} className="spot-photo" />
       )}
       <h1>{spot.name}</h1>
+      <Dropper name={spot.owner_name} avatar={spot.owner_avatar} />
       {spot.why && <p className="lede">{spot.why}</p>}
       {spot.must_order && (
         <p className="spot-order">
@@ -54,5 +56,18 @@ export default async function SpotPage({ params }: PageProps<"/spot/[id]">) {
       </a>
       <WaitlistForm source="spot" from={id} />
     </main>
+  );
+}
+
+// Who dropped it: their display name and a preset pic, else their initial. Never a username or uploaded pic.
+function Dropper({ name, avatar }: { name: string | null; avatar: string | null }) {
+  const pic = presetPic(avatar);
+  return (
+    <p className="spot-dropper">
+      <span className="spot-dropper-pic" style={{ background: pic?.color }} aria-hidden="true">
+        {pic?.emoji ?? (name ? [...name][0].toUpperCase() : "📍")}
+      </span>
+      {name ?? "A Spotzr local"}&apos;s spot
+    </p>
   );
 }

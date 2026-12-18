@@ -1,6 +1,13 @@
 import { cache } from "react";
 
-export type SpotPreview = { name: string; why: string | null; must_order: string | null; photo: string | null };
+export type SpotPreview = {
+  name: string;
+  why: string | null;
+  must_order: string | null;
+  photo: string | null;
+  owner_name: string | null; // null when the dropper set no display name
+  owner_avatar: string | null; // a 'preset:' pic only; uploaded pics never come back
+};
 
 // Public spots only: the database returns nothing for Circle, Just Me or missing spots, so all three look the same here.
 // cache() shares one lookup between generateMetadata and the page.

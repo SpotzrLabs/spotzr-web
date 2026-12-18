@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { WaitlistForm } from "../../WaitlistForm";
+import { presetPic } from "../../presets";
 
 // One uncached lookup per visit (a deleted circle must stop showing), so render on request.
 export const instant = false;
@@ -7,22 +8,6 @@ export const instant = false;
 export const metadata: Metadata = {
   title: "You're invited to a circle on Spotzr",
   robots: { index: false, follow: false },
-};
-
-// Must match lib/presets.ts in spotzr-mobile and public.is_preset_pic() in spotzr-api.
-const PRESETS: Record<string, { emoji: string; color: string }> = {
-  taco: { emoji: "🌮", color: "#FDE68A" },
-  coffee: { emoji: "☕", color: "#E7D3C1" },
-  ramen: { emoji: "🍜", color: "#FECACA" },
-  beer: { emoji: "🍺", color: "#FCD34D" },
-  pizza: { emoji: "🍕", color: "#FDBA74" },
-  croissant: { emoji: "🥐", color: "#FEF3C7" },
-  sushi: { emoji: "🍣", color: "#BFDBFE" },
-  burger: { emoji: "🍔", color: "#D9F99D" },
-  donut: { emoji: "🍩", color: "#FBCFE8" },
-  wine: { emoji: "🍷", color: "#DDD6FE" },
-  chili: { emoji: "🌶️", color: "#BBF7D0" },
-  boba: { emoji: "🧋", color: "#E9D5FF" },
 };
 
 type Preview = { name: string; photo: string | null };
@@ -46,7 +31,7 @@ async function getPreview(code: string): Promise<Preview | null> {
 export default async function JoinPage({ params }: PageProps<"/join/[code]">) {
   const { code } = await params;
   const circle = await getPreview(code);
-  const preset = circle?.photo?.startsWith("preset:") ? PRESETS[circle.photo.slice(7)] : undefined;
+  const preset = presetPic(circle?.photo);
 
   return (
     <main className="page join wrap">
