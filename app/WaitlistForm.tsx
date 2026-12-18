@@ -1,9 +1,9 @@
 "use client";
 
 import { useActionState } from "react";
-import { joinWaitlist, type WaitlistState } from "./waitlist";
+import { joinWaitlist, type WaitlistSource, type WaitlistState } from "./waitlist";
 
-export function WaitlistForm({ source, from = null }: { source: "spot" | "invite" | "landing"; from?: string | null }) {
+export function WaitlistForm({ source, from = null }: { source: WaitlistSource; from?: string | null }) {
   const [state, action, pending] = useActionState<WaitlistState, FormData>(
     joinWaitlist.bind(null, source, from),
     "idle",

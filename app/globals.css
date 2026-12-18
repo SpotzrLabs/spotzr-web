@@ -802,25 +802,19 @@ h2 {
   opacity: 0.6;
 }
 
-.soon .waitlist p,
 .waitlist p {
   margin: 0;
   font-size: 0.9375rem;
   color: var(--subtle);
 }
 
-.soon .waitlist .waitlist-error,
-.waitlist-error {
+.waitlist .waitlist-error {
   color: #fca5a5;
 }
 
-.waitlist-done {
+p.waitlist-done {
   margin-top: 16px;
   font-weight: 600;
-  color: var(--circle-ink);
-}
-
-.soon .waitlist-done {
   color: var(--circle-ink);
 }
 
