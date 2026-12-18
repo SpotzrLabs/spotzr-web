@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getPublicSpot } from "./preview";
+import { WaitlistForm } from "../../WaitlistForm";
 
 // One uncached lookup per visit (a spot that goes private must stop showing), so render on request.
 export const instant = false;
@@ -51,7 +52,7 @@ export default async function SpotPage({ params }: PageProps<"/spot/[id]">) {
       <a href={`spotzr://spot/${encodeURIComponent(id)}`} className="btn btn-brand btn-lg">
         Open in Spotzr
       </a>
-      <p className="join-note">Don&apos;t have it yet? Spotzr&apos;s in private beta, so ask whoever sent this.</p>
+      <WaitlistForm source="spot" from={id} />
     </main>
   );
 }

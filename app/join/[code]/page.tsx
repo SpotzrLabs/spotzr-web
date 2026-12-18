@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { WaitlistForm } from "../../WaitlistForm";
 
 // One uncached lookup per visit (a deleted circle must stop showing), so render on request.
 export const instant = false;
@@ -62,7 +63,7 @@ export default async function JoinPage({ params }: PageProps<"/join/[code]">) {
           <a href={`spotzr://join/${encodeURIComponent(code)}`} className="btn btn-circle btn-lg">
             Open in Spotzr
           </a>
-          <p className="join-note">Don&apos;t have it yet? Spotzr&apos;s in private beta, so ask whoever sent this.</p>
+          <WaitlistForm source="invite" from={code} />
         </>
       ) : (
         <>
